@@ -1,6 +1,6 @@
 ## Supported sensors, platforms & related FPAs, GMSL
 
-Supported FPA on i.MX 8M Plus EVK platform: **P-CON_MX8M**
+Supported FPA on i.MX 8M Plus EVK platform: **FPA-A/NDK**
 
 | Framos Sensor module  | i.MX 8M Plus EVK platform | GMSL supported |
 |-----------------------|---------------------------|----------------|
@@ -81,8 +81,8 @@ Supported FPA on i.MX 8M Plus EVK platform: **P-CON_MX8M**
 
 ## Known limitations and issues
 - i.MX 8M Plus does not support 2-lane modes
-- i.MX 8M Plus does not support 8-bit per-pixel modes
+- i.MX 8M Plus does not support 8bpp modes
 - 60 fps limitation when streaming with ISP
-- i2c errors occur from time to time (they are more common in GMSL) - retries implemented
+- I2C errors occur from time to time (they are more common in GMSL) - retries implemented
 
 ## Notes

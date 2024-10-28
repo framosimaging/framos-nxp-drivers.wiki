@@ -52,7 +52,7 @@ Supported FPA on i.MX 8M Plus EVK platform: **FPA-A/NDK**
 
 | MODE | RESOLUTION | MOD-DESCRIPTION       | FPS -  4lane/10b | FPS -  4lane/12b |
 | ---- | ---------- | --------------------- | ---------------- | ---------------- |
-| 0    | 3552x3556  | CROP (NXP LIMITATION) | 37.37            | 18.68            |
+| 0    | 3552x3092  | CROP (NXP LIMITATION) | 37.37            | 18.68            |
 | 1    | 3552x2160  | CROP                  | 52.97            | 26.49            |
 | 2    | 1776x1778  | BINNING H2V2          | -                | 32.59            |
 | 3    | 1768x1080  | BINNING H2V2 + CROP   | -                | 40.35            |

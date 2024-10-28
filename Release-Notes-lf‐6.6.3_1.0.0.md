@@ -80,9 +80,9 @@ Supported FPA on i.MX 8M Plus EVK platform: **FPA-A/NDK**
 
 
 ## Known limitations and issues
-- Device trees for 2-lane modes are not available
+- 2-lane mode not implemented in driver and device tree
 - i.MX 8M Plus does not support 8bpp modes
-- 60 fps limitation when streaming with ISP
-- I2C errors occur from time to time (they are more common in GMSL) - retries implemented
+- 60 fps limitation when streaming with ISP (also 30 fps limitation in dual mode and 1920 *1080)
+- I2C errors occur from time to time (they are more common when using GMSL or dual) - retries implemented
 
 ## Notes

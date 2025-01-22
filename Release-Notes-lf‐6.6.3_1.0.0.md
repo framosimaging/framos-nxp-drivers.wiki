@@ -86,7 +86,7 @@ Supported FPA on i.MX 8M Plus EVK platform: **FPA-A/NDK**
 | 0    | 3856x2160  | FULL_PIX        | 30               | 30               |
 | 1    | 1920x1080  | BINNING H2V2    | -                | 30               |
 | 2    | 3840x2160  | DOL2 HDR        | 15               | 15               |
-| 3    | 3840x2160  | BINNING H2V2    | 15               | 15               |
+| 3    | 1920x1080  | BINNING H2V2    | 15               | 15               |
 
 **IMX678 dual**
 
@@ -113,10 +113,11 @@ Supported FPA on i.MX 8M Plus EVK platform: **FPA-A/NDK**
 | 1    | 1920x1080  | CROP                         | 70              | 99              |
 | 2    | 1024x768   | SUBSAMPLING 1/2 (COLOR)      | 190             | 135             |
 
-
 ## Known limitations and issues
+
 - 2-lane mode not implemented in driver and device tree
 - i.MX 8M Plus does not support 8bpp modes
 - I2C errors occur from time to time (they are more common when using GMSL or dual) - retries implemented
+- dol2 mode produces very noisy image and can be used only in overexposed images
 
 ## Notes

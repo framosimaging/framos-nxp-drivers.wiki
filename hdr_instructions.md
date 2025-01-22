@@ -13,7 +13,8 @@ gst-launch-1.0 -v v4l2src device=/dev/video2 ! queue ! waylandsink
 You can use v4l2 controls to change exposure, very short short exposure and gain, very short gain for DOL2, or exponential gain for ClearHDR like this:
 
 ``` bash
-v4l2-ctl -d /dev/v4l-subdev1 -c exponential_gain=30
+v4l2-ctl -d /dev/v4l-subdev1 -c exponential_gain=30 # 0, 30, 60, 90, 120, 150, 180 for imx676
+v4l2-ctl -d /dev/v4l-subdev1 -c exponential_gain=0 # other values 0,1,2,3,4,5 for imx662 and imx678
 ```
 
 ## Setting exposure ratio
@@ -67,6 +68,8 @@ hmax = 1100  # 1H period for selected data rate
 line_time = (hmax * 10**6) / (INCK) [us]
 max_vs_exposure =  max_integration_lines * line_time 
 ```
+
+Dol2 image is very noisy and can be used only in overexposed images.
 
 ## References
 

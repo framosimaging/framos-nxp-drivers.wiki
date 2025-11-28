@@ -7,23 +7,25 @@ Supported FPA on i.MX 8M Plus EVK platform: **FPA-A/NDK**
 | IMX662                |             +             |        +       |
 | IMX676                |             +             |        +       |
 | IMX678                |             +             |        +       |
+| IMX838                |             +             |        +       |
 | IMX900                |             +             |        +       |
 
 ## Driver features
 
-|Supported Features           |IMX662|IMX676|IMX678|IMX900|
-|-----------------------------|------|------|------|------|
-|Gain(Analog/Digital)         |+     |+     |+     |+     |
-|Frame Rate                   |+     |+     |+     |+     |
-|Exposure                     |+     |+     |+     |+     |
-|Black Level                  |+     |+     |+     |+     |
-|Test Pattern                 |+     |+     |+     |+     |
-|Data Rate                    |+     |+     |+     |+     |
-|Master/Master Synchronization|+     |+     |+     |/     |
-|Master/Slave Synchronization |-     |-     |-     |+     |
-|*Fast Trigger Mode           |/     |/     |/     |+     |
-|*Sequential Trigger Mode     |/     |/     |/     |+     |
-|HDR                          |+     |+     |+     |-     |
+|Supported Features           |IMX662|IMX676|IMX678|IMX838|IMX900|
+|-----------------------------|------|------|------|------|------|
+|Gain(Analog/Digital)         |+     |+     |+     |+     |+     |
+|Frame Rate                   |+     |+     |+     |+     |+     |
+|Exposure                     |+     |+     |+     |+     |+     |
+|Black Level                  |+     |+     |+     |+     |+     |
+|Test Pattern                 |+     |+     |+     |+     |+     |
+|Data Rate                    |+     |+     |+     |+     |+     |
+|Master/Master Synchronization|+     |+     |+     |+     |/     |
+|Master/Slave Synchronization |-     |-     |-     |-     |+     |
+|*Fast Trigger Mode           |/     |/     |/     |/     |+     |
+|*Sequential Trigger Mode     |/     |/     |/     |/     |+     |
+|Conversion gain              |+     |+     |+     |+     |+     |
+|HDR                          |+     |+     |+     |+     |-     |
 
 
 **+** supported on sensor and implemented in driver
@@ -86,9 +88,24 @@ Supported FPA on i.MX 8M Plus EVK platform: **FPA-A/NDK**
 | 0    | 3856x2160  | FULL_PIX        | 30               | 30               |
 | 1    | 1920x1080  | BINNING H2V2    | -                | 30               |
 | 2    | 3840x2160  | DOL2 HDR        | 15               | 15               |
-| 3    | 1920x1080  | BINNING H2V2    | 15               | 15               |
+| 3    | 3840x2160  | CLEAR HDR       | 15               | 15               |
 
 **IMX678 dual**
+
+| MODE | RESOLUTION | MOD-DESCRIPTION | FPS -  4lane/10b | FPS -  4lane/12b |
+| ---- | ---------- | --------------- | ---------------- | ---------------- |
+| 1    | 1920x1080  | BINNING H2V2    | -                | 30               |
+
+**IMX838**
+
+| MODE | RESOLUTION | MOD-DESCRIPTION | FPS -  4lane/10b | FPS -  4lane/12b |
+| ---- | ---------- | --------------- | ---------------- | ---------------- |
+| 0    | 3856x2160  | FULL_PIX        | 30               | 30               |
+| 1    | 1920x1080  | BINNING H2V2    | -                | 30               |
+| 2    | 3840x2160  | DOL2 HDR        | 15               | 15               |
+| 3    | 3840x2160  | CLEAR HDR       | 15               | 15               |
+
+**IMX838 dual**
 
 | MODE | RESOLUTION | MOD-DESCRIPTION | FPS -  4lane/10b | FPS -  4lane/12b |
 | ---- | ---------- | --------------- | ---------------- | ---------------- |

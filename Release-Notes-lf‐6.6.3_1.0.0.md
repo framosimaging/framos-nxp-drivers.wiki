@@ -8,22 +8,25 @@ Supported FPA on i.MX 8M Plus EVK platform: **FPA-A/NDK**
 | IMX676                |             +             |        +       |
 | IMX678                |             +             |        +       |
 | IMX900                |             +             |        +       |
+| VB1943/VB5943         |             +             |        +       |
 
 ## Driver features
 
-|Supported Features           |IMX662|IMX676|IMX678|IMX900|
-|-----------------------------|------|------|------|------|
-|Gain(Analog/Digital)         |+     |+     |+     |+     |
-|Frame Rate                   |+     |+     |+     |+     |
-|Exposure                     |+     |+     |+     |+     |
-|Black Level                  |+     |+     |+     |+     |
-|Test Pattern                 |+     |+     |+     |+     |
-|Data Rate                    |+     |+     |+     |+     |
-|Master/Master Synchronization|+     |+     |+     |/     |
-|Master/Slave Synchronization |-     |-     |-     |+     |
-|*Fast Trigger Mode           |/     |/     |/     |+     |
-|*Sequential Trigger Mode     |/     |/     |/     |+     |
-|HDR                          |+     |+     |+     |-     |
+|Supported Features           |IMX662|IMX676|IMX678|IMX900|VB1943/VB5943|
+|-----------------------------|------|------|------|------|-------------|
+|Gain(Analog/Digital)         |+     |+     |+     |+     |+            |
+|Frame Rate                   |+     |+     |+     |+     |+            |
+|Exposure                     |+     |+     |+     |+     |+            |
+|Black Level                  |+     |+     |+     |+     |+            |
+|Test Pattern                 |+     |+     |+     |+     |+            |
+|Data Rate                    |+     |+     |+     |+     |+            |
+|Master/Master Synchronization|+     |+     |+     |/     |/            |
+|Master/Slave Synchronization |-     |-     |-     |+     |+            |
+|*Fast Trigger Mode           |/     |/     |/     |+     |/            |
+|*Sequential Trigger Mode     |/     |/     |/     |+     |/            |
+|HDR                          |+     |+     |+     |-     |-            |
+|Global/Rolling Shutter       |/     |/     |/     |/     |+            |
+|RGB-NIR/RGB/NIR Mode         |/     |/     |/     |/     |+            |
 
 
 **+** supported on sensor and implemented in driver
@@ -33,6 +36,8 @@ Supported FPA on i.MX 8M Plus EVK platform: **FPA-A/NDK**
 **/** not supported on sensor
 
 *Fast Trigger Mode & *Sequential Trigger Mode - require an external XTRIG signal from, for example, a function generator, etc
+
+VB1943/VB5943 Master/Slave Synchronization - master and slave are named like in the other Framos drivers, the VB1943 documentation calls them leader and follower.
 
 
 ## Implemented resolutions, frame rate, number of MIPI CSI lanes and bpp
@@ -113,11 +118,35 @@ Supported FPA on i.MX 8M Plus EVK platform: **FPA-A/NDK**
 | 1    | 1920x1080  | CROP                         | 70              | 99              |
 | 2    | 1024x768   | SUBSAMPLING 1/2 (COLOR)      | 190             | 135             |
 
+
+**VB1943/VB5943**
+
+| MODE | RESOLUTION | MOD-DESCRIPTION             | FPS - 4lane/10b | FPS - 4lane/12b | FPS - 2lane/10b | FPS - 2lane/12b |
+| ---- | ---------- | --------------------------- | --------------- | --------------- | --------------- | --------------- |
+| 0    | 2560x1984  | FULL-PIX (GLOBAL SHUTTER*)  | 80              | -               | 49              | -               |
+| 1    | 2064x1552  | CROP (GLOBAL SHUTTER*)      | 99              | -               | 50              | -               |
+| 2    | 1920x1080  | CROP (GLOBAL SHUTTER*)      | 100             | -               | 50              | -               |
+| 3    | 2560x1984  | FULL-PIX (ROLLING SHUTTER)  | -               | 40              | -               | 22              |
+| 4    | 2064x1552  | CROP (ROLLING SHUTTER)      | -               | 49              | -               | 22              |
+| 5    | 1920x1080  | CROP (ROLLING SHUTTER)      | -               | 50              | -               | 22              |
+
+*rolling shutter can also be selected in modes 0-2 with the Global/Rolling Shutter control, the frame rate is then about halved; modes 3-5 support only rolling shutter
+
+
+**VB1943/VB5943 dual mode**
+
+| MODE | RESOLUTION | MOD-DESCRIPTION             | FPS - 2lane/10b | FPS - 2lane/12b |
+| ---- | ---------- | --------------------------- | --------------- | --------------- |
+| 2    | 1920x1080  | CROP (GLOBAL SHUTTER*)      | 50              | -               |
+
+*rolling shutter can also be selected in mode 2 with the Global/Rolling Shutter control, the frame rate is then about halved
+
 ## Known limitations and issues
 
-- 2-lane mode not implemented in driver and device tree
+- 2-lane mode not implemented in driver and device tree (IMX662, IMX676, IMX678, IMX900)
 - i.MX 8M Plus does not support 8bpp modes
 - I2C errors occur from time to time (they are more common when using GMSL or dual) - retries implemented
 - dol2 mode produces very noisy image and can be used only in overexposed images
+- VB1943/VB5943 tuning files are IMX900-based placeholders, colour and image quality are not calibrated for this sensor
 
 ## Notes
